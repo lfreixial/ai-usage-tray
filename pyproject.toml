@@ -1,0 +1,50 @@
+[project]
+name = "ai-usage-tray"
+dynamic = ["version"]
+description = "Cross-platform tray icon showing your AI subscription limits (Claude, ChatGPT/Codex) and API credit (DeepSeek)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["PySide6>=6.6"]
+keywords = ["claude", "chatgpt", "codex", "deepseek", "usage", "rate-limit", "tray", "systray"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: X11 Applications :: Qt",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: MacOS X",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/lfreixial/ai-usage-tray"
+Issues = "https://github.com/lfreixial/ai-usage-tray/issues"
+
+[project.scripts]
+ai-usage-tray = "ai_usage_tray.app:main"
+
+[project.gui-scripts]
+# windowless launcher on Windows (used by "Start on login")
+ai-usage-tray-gui = "ai_usage_tray.app:main"
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.hatch.version]
+path = "ai_usage_tray/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["ai_usage_tray"]
+
+[tool.hatch.build.targets.sdist]
+include = ["ai_usage_tray/", "tests/", "README.md", "LICENSE", "docs/"]
+
+[tool.ruff]
+line-length = 110
